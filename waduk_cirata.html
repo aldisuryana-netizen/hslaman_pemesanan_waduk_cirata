@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pemesanan Paket Wisata - Waduk Cirata</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2e8b57;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        h2 {
+            color: #228b22;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #2e8b57;
+            padding-bottom: 5px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="time"], input[type="number"], input[type="url"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #2e8b57;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+        }
+        button:hover {
+            background-color: #228b22;
+        }
+        .hidden-input {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Form Pemesanan Paket Wisata WADUK CIRATA</h1>
+        <form action="#" method="post">
+
+            <div class="form-group hidden-input">
+                <label for="partner-id">ID Partner</label>
+                <input type="text" id="partner-id" name="partner-id" value="CIRATA-2026-JB001" readonly>
+            </div>
+            <div class="form-group hidden-input">
+                <label for="campaign-code">Kode Pelacak Kampanye</label>
+                <input type="text" id="campaign-code" name="campaign-code" value="CIRATA-PROMO-LIBURAN" readonly>
+            </div>
+
+
+            <h2>Data Keamanan</h2>
+            <div class="form-group">
+                <label for="pin">Buat PIN Akses (6 Digit)</label>
+                <input type="password" id="pin" name="pin" maxlength="6" minlength="6" required placeholder="Masukkan 6 digit angka">
+            </div>
+
+
+            <h2>Lokasi Penjemputan</h2>
+            <div class="form-group">
+                <label for="provinsi">Provinsi</label>
+                <select id="provinsi" name="provinsi" required>
+                    <option value="">-- Pilih Provinsi --</option>
+                    <option value="Jawa Barat">Jawa Barat</option>
+                    <option value="Jawa Tengah">Jawa Tengah</option>
+                    <option value="Banten">Banten</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="kota">Kota/Kabupaten</label>
+                <select id="kota" name="kota" required>
+                    <option value="">-- Pilih Kota Setelah Provinsi --</option>
+                    <option value="Purwakarta">Purwakarta</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Karawang">Karawang</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="meeting-point">Meeting Point</label>
+                <select id="meeting-point" name="meeting-point" required>
+                    <option value="">-- Pilih Tempat Penjemputan --</option>
+                    <option value="Alun-Alun Purwakarta">Alun-Alun Purwakarta</option>
+                    <option value="Terminal Purwakarta">Terminal Purwakarta</option>
+                    <option value="Gerbang Tol Purwakarta">Gerbang Tol Purwakarta</option>
+                </select>
+            </div>
+
+
+            <h2>Detail Keberangkatan</h2>
+            <div class="form-group">
+                <label for="search-paket">Cari Paket Destinasi</label>
+                <input type="text" id="search-paket" name="search-paket" placeholder="Contoh: Perahu Layar, Wisata Edukasi Waduk, Area Camping">
+            </div>
+            <div class="form-group">
+                <label for="tgl-berangkat">Tanggal Keberangkatan</label>
+                <input type="date" id="tgl-berangkat" name="tgl-berangkat" required>
+            </div>
+            <div class="form-group">
+                <label for="jam-kumpul">Jam Kumpul</label>
+                <input type="time" id="jam-kumpul" name="jam-kumpul" required>
+            </div>
+            <div class="form-group">
+                <label for="kapasitas">Jumlah Peserta (1-20 Orang)</label>
+                <input type="number" id="kapasitas" name="kapasitas" min="1" max="20" required placeholder="Masukkan jumlah peserta">
+            </div>
+
+
+            <h2>Preferensi Personal</h2>
+            <div class="form-group">
+                <label for="sosmed-link">Link Profil Media Sosial (Verifikasi Identitas)</label>
+                <input type="url" id="sosmed-link" name="sosmed-link" placeholder="Contoh: https://instagram.com/nama_akun">
+            </div>
+            <div class="form-group">
+                <label for="warna-kaos">Pilih Warna Seragam Kaos Grup</label>
+                <input type="color" id="warna-kaos" name="warna-kaos" value="#2e8b57">
+            </div>
+
+
+            <h2>Opsi Tambahan</h2>
+            <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="pembayaran" value="full-payment" required> Full Payment (Bayar Lunak)</label>
+                    <label><input type="radio" name="pembayaran" value="dp-50"> DP 50% (Sisa Sebelum Keberangkatan)</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Fasilitas Ekstra</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="fasilitas" value="asuransi"> Asuransi Perjalanan</label>
+                    <label><input type="checkbox" name="fasilitas" value="peralatan-camping"> Sewa Peralatan Camping</label>
+                    <label><input type="checkbox" name="fasilitas" value="makan-siang"> Paket Makan Siang Tradisional</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="scan-ktp">Unggah Scan KTP/Paspor (Untuk Verifikasi Legalitas & Asuransi)</label>
+                <input type="file" id="scan-ktp" name="scan-ktp" accept="image/*,.pdf" required>
+            </div>
+
+            <button type="submit">KIRIM PESANAN</button>
+        </form>
+    </div>
+    <footer>
+        &copy; 2026 Wisata Waduk Cirata | Semua Pemesanan Berlaku Setelah Konfirmasi Admin
+    </footer>
+</body>
+</html>
